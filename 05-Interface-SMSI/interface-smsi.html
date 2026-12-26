@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Portail GRC & SMSI — ISO/IEC 27001:2022</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#090e1a;color:#e2e8f0;font-family:system-ui,sans-serif;display:flex;min-height:100vh}
+aside{width:240px;background:#0f172a;border-right:1px solid #1e293b;padding:24px 16px;display:flex;flex-direction:column;gap:8px}
+.logo{font-size:18px;font-weight:700;color:#38bdf8;padding-bottom:16px;border-bottom:1px solid #1e293b;margin-bottom:8px}
+.nav-btn{background:none;border:none;color:#94a3b8;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+.nav-btn.active,.nav-btn:hover{background:rgba(56,189,248,.15);color:#38bdf8}
+main{flex:1;padding:28px;max-width:1150px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #1e293b}
+select{background:#1e293b;color:#fff;border:1px solid #334155;padding:8px 12px;border-radius:8px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}.kpi{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:18px}
+.kpi-val{font-size:26px;font-weight:700;margin-top:4px}.panel{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:20px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:11px;border-bottom:1px solid #1e293b;text-align:left}
+.btn-proof{background:#1e293b;color:#38bdf8;border:1px solid #334155;padding:5px 10px;border-radius:6px;cursor:pointer}.hidden{display:none}
+#modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.9);z-index:50;align-items:center;justify-content:center;padding:24px}
+#modal img{max-width:90%;max-height:80vh;border-radius:8px;border:1px solid #334155}
+</style></head><body>
+<aside><div class="logo">SMSI Studio<br><small style="color:#64748b;font-weight:400">ISO/IEC 27001:2022</small></div>
+<button class="nav-btn active" onclick="tab('t1',this)">1. Déclaration (SoA)</button>
+<button class="nav-btn" onclick="tab('t2',this)">2. Risques (ISO 27005)</button>
+<button class="nav-btn" onclick="tab('t3',this)">3. Preuves SOC Splunk</button></aside>
+<main><div class="topbar"><div><h1 id="ot" style="font-size:22px">MediCloud Santé — SMSI</h1><p id="os" style="font-size:13px;color:#94a3b8">Périmètre : Dossiers Médicaux & Téléconsultation • RGPD Art. 9</p></div>
+<select id="sec" onchange="sw()"><option value="sante">🏥 MediCloud Santé</option><option value="fintech">💳 NovaPay FinTech (DORA)</option><option value="ecom">🛒 RetailCloud E-Commerce</option></select></div>
+<div class="kpi-grid"><div class="kpi"><small style="color:#94a3b8">CONFORMITÉ ANNEXE A</small><div class="kpi-val" id="kp">83%</div></div>
+<div class="kpi"><small style="color:#94a3b8">CONTRÔLES CONFORMES</small><div class="kpi-val" id="ko" style="color:#34d399">10 / 12</div></div>
+<div class="kpi"><small style="color:#94a3b8">RISQUES TRAITÉS</small><div class="kpi-val" style="color:#38bdf8">4 / 4</div></div>
+<div class="kpi"><small style="color:#94a3b8">SIEM CONNECTÉ</small><div class="kpi-val" style="color:#fbbf24">Splunk Actif</div></div></div>
+<div id="t1" class="panel"><table><thead><tr><th>Contrôle</th><th>Exigence ISO 27001</th><th>Statut SMSI</th><th>Preuve Audit</th></tr></thead><tbody id="sb"></tbody></table></div>
+<div id="t2" class="panel hidden"><table><thead><tr><th>ID</th><th>Actif</th><th>Scénario de Menace</th><th>Score</th><th>Contrôles</th></tr></thead><tbody id="rb"></tbody></table></div>
+<div id="t3" class="panel hidden"><table><thead><tr><th>Contrôle</th><th>Détection SPL</th><th>Preuve Visuelle</th></tr></thead><tbody>
+<tr><td><strong>A.8.5</strong></td><td>Brute-Force SSH (Failed password >= 5)</td><td><button class="btn-proof" onclick="pr('01-alerte-bruteforce-ssh.png')">Voir Capture Splunk</button></td></tr>
+<tr><td><strong>A.5.18</strong></td><td>Élévation privilèges sudo USER=root</td><td><button class="btn-proof" onclick="pr('02-alerte-elevation-privileges.png')">Voir Capture Splunk</button></td></tr>
+<tr><td><strong>A.5.15</strong></td><td>Exfiltration massive données sensibles</td><td><button class="btn-proof" onclick="pr('03-alerte-exfiltration-patients.png')">Voir Capture Splunk</button></td></tr>
+<tr><td><strong>A.8.15</strong></td><td>Suppression journaux (rm -rf /var/log)</td><td><button class="btn-proof" onclick="pr('04-alerte-suppression-logs.png')">Voir Capture Splunk</button></td></tr>
+</tbody></table></div></main>
+<div id="modal" onclick="this.style.display='none'"><img id="mi" src=""></div>
+<script>
+const S={
+sante:{t:"MediCloud Santé — SMSI",s:"Périmètre : Dossiers Médicaux & Téléconsultation • RGPD Art. 9",r:[["RSK-01","Base Patients","Exfiltration dossiers médicaux","12 (Critique)","A.5.15, A.8.16"],["RSK-02","Serveurs Prod","Ransomware bloquant les soins","12 (Critique)","A.8.8, A.8.13"],["RSK-03","SSH & Portail","Force brute administration","12 (Critique)","A.8.5, A.8.15"],["RSK-04","Journaux Audit","Effacement des traces d'accès","8 (Élevé)","A.8.15, A.8.17"]]},
+fintech:{t:"NovaPay FinTech — SMSI",s:"Périmètre : API Paiement & Coffre Clés • DORA & PCI-DSS",r:[["RSK-01","API Virements","Détournement de fonds via clé API","16 (Critique)","A.5.15, A.5.18"],["RSK-02","Infra Paiement","Arrêt service > RTO DORA (2h)","12 (Critique)","A.8.13, A.5.24"],["RSK-03","Bastion SSH","Force brute administration cloud","12 (Critique)","A.8.5, A.8.15"],["RSK-04","Logs Financiers","Altération piste d'audit fraude","9 (Élevé)","A.8.15, A.8.17"]]},
+ecom:{t:"RetailCloud — SMSI",s:"Périmètre : Boutique Web & Tunnel Paiement • RGPD & PCI-DSS",r:[["RSK-01","Base Clients","Fuite données personnelles clients","12 (Critique)","A.5.15, A.8.16"],["RSK-02","Serveurs Web","Ransomware pic commercial","12 (Critique)","A.8.8, A.8.13"],["RSK-03","Back-Office","Credential stuffing catalogue","9 (Élevé)","A.8.5, A.8.15"],["RSK-04","Logs Web","Nettoyage traces après SQLi","8 (Élevé)","A.8.15"]]}
+};
+const C=[["A.5.1","Politiques de sécurité (PSSI)","ok",""],["A.5.9","Inventaire des actifs","ok",""],["A.5.15","Contrôle d'accès","ok","03-alerte-exfiltration-patients.png"],["A.5.18","Droits privilégiés","ok","02-alerte-elevation-privileges.png"],["A.5.24","Gestion des incidents","ok",""],["A.5.25","Qualification alertes","ok","05-dashboard-soc-medicloud.png"],["A.5.26","Réponse ISO 27035","ok",""],["A.8.5","Authentification sécurisée","ok","01-alerte-bruteforce-ssh.png"],["A.8.8","Gestion vulnérabilités","wip",""],["A.8.13","Sauvegardes chiffrées","wip",""],["A.8.15","Journalisation centralisée","ok","04-alerte-suppression-logs.png"],["A.8.16","Surveillance SOC","ok","05-dashboard-soc-medicloud.png"]];
+function rc(){const b=document.getElementById("sb");b.innerHTML="";let ok=0;C.forEach((c,i)=>{if(c[2]==="ok")ok++;b.innerHTML+=`<tr><td><strong>${c[0]}</strong></td><td>${c[1]}</td><td><select onchange="C[${i}][2]=this.value;rc()"><option value="ok" ${c[2]==="ok"?"selected":""}>✅ Conforme</option><option value="wip" ${c[2]==="wip"?"selected":""}>⏳ En cours</option><option value="no" ${c[2]==="no"?"selected":""}>❌ Non conforme</option></select></td><td>${c[3]?`<button class="btn-proof" onclick="pr('${c[3]}')">Voir Preuve Splunk</button>`:"Documentaire"}</td></tr>`});const p=Math.round(ok/C.length*100);document.getElementById("kp").innerText=p+"%";document.getElementById("ko").innerText=ok+" / "+C.length}
+function sw(){const s=S[document.getElementById("sec").value];document.getElementById("ot").innerText=s.t;document.getElementById("os").innerText=s.s;document.getElementById("rb").innerHTML=s.r.map(x=>`<tr><td><strong>${x[0]}</strong></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join("")}
+function tab(id,el){document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".nav-btn").forEach(n=>n.classList.remove("active"));el.classList.add("active")}
+function pr(f){document.getElementById("mi").src="../04-Preuves-Audit/captures-splunk/"+f;document.getElementById("modal").style.display="flex"}
+rc();sw();
+</script></body></html>
