@@ -10,7 +10,7 @@ aside{width:265px;background:#0f172a;border-right:1px solid #1e293b;padding:22px
 .nav-btn{background:none;border:none;color:#94a3b8;text-align:left;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:500;transition:.15s}
 .nav-btn:hover,.nav-btn.active{background:rgba(56,189,248,.14);color:#38bdf8}
 main{flex:1;padding:28px 32px;max-width:1280px;overflow-x:auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid #1e293b}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:16px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid #1e293b;width:100%}
 select,input{background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:7px 12px;border-radius:7px;font-size:13px}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:24px}
 .kpi{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:18px}
@@ -19,7 +19,7 @@ select,input{background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:7
 .bar{height:7px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:10px}
 .fill{height:100%;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .3s}
 .panel{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:22px;margin-bottom:22px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:12px;margin-bottom:16px}
 h2{font-size:17px;color:#fff}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;color:#94a3b8;padding:10px 12px;border-bottom:1px solid #1e293b;font-weight:600}
@@ -32,11 +32,11 @@ td{padding:11px 12px;border-bottom:1px solid #1e293b;vertical-align:middle}
 .btn-sec{background:#1e293b;color:#38bdf8;border:1px solid #334155;padding:5px 10px;border-radius:6px;font-size:12px;cursor:pointer}
 .btn-sec:hover{background:#38bdf8;color:#070b14}
 .hidden{display:none}
-.form-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding:12px;background:#070b14;border-radius:8px;border:1px solid #1e293b}
+.form-row{display:flex;flex-wrap:nowrap;gap:10px;margin-bottom:16px;padding:12px;background:#070b14;border-radius:8px;border:1px solid #1e293b}
 #modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.92);z-index:99;align-items:center;justify-content:center;padding:24px}
 #modal-box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:20px;max-width:920px;width:100%}
 #modal img{width:100%;max-height:74vh;object-fit:contain;border-radius:6px;margin-top:12px}
-</style></head><body>
+</style><style>.med{background:rgba(56,189,248,.15);color:#38bdf8;border:1px solid rgba(56,189,248,.3)}</style></head><body>
 
 <aside>
   <div class="logo">SMSI Studio <span style="font-size:11px;background:#0284c7;color:#fff;padding:2px 6px;border-radius:4px">v2.0</span><small>Pilotage ISO/IEC 27001:2022</small></div>
@@ -46,36 +46,39 @@ td{padding:11px 12px;border-bottom:1px solid #1e293b;vertical-align:middle}
   <button class="nav-btn" onclick="tab('t-soa',this)">📋 Déclaration (SoA Annexe A)</button>
   <div class="pdca">2. DO (Déployer)</div>
   <button class="nav-btn" onclick="tab('t-docs',this)">📄 Gouvernance & PSSI</button>
-  <button class="nav-btn" onclick="tab('t-vendors',this)">🤝 Fournisseurs & Tiers Cloud</button>
+  <button class="nav-btn" onclick="tab('t-vendors',this)">🤝 Fournisseurs & Tiers Cloud</button><button class="nav-btn" onclick="tab('t-bcp',this)">🔄 Continuité PCA/PRA (A.5.30)</button>
   <div class="pdca">3. CHECK (Vérifier)</div>
   <button class="nav-btn" onclick="tab('t-soc',this)">🛡️ Preuves SOC Splunk</button>
-  <button class="nav-btn" onclick="tab('t-kpi',this)">📊 KPI & Audit Interne (9.2)</button>
+  <button class="nav-btn" onclick="tab('t-kpi',this)">📊 KPI & Audit Interne (9.2)</button><button class="nav-btn" onclick="tab('t-mgmt',this)">🏛️ Revue de Direction (9.3)</button>
   <div class="pdca">4. ACT (Améliorer)</div>
   <button class="nav-btn" onclick="tab('t-capa',this)">🔧 Plan d'Action & CAPA (10.2)</button>
 </aside>
 <main>
-  <div class="topbar">
+  <div class="topbar" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap;width:100%;gap:24px">
     <div><h1 id="ot" style="font-size:22px;color:#fff">MediCloud Santé — Cockpit SMSI</h1><p id="os" style="font-size:13px;color:#94a3b8">Périmètre : Plateforme SaaS Dossiers Médicaux & Téléconsultation • Référentiels : ISO 27001:2022, RGPD Art. 9</p></div>
-    <div><label style="font-size:11px;color:#94a3b8;display:block;margin-bottom:4px">Contexte Entreprise :</label>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px;white-space:nowrap;padding-top:2px"><label style="font-size:12px;color:#94a3b8;margin:0">Contexte Entreprise :</label>
       <select id="sec" onchange="sw()">
         <option value="sante">🏥 MediCloud Santé (Dossiers Médicaux)</option>
         <option value="fintech">💳 NovaPay FinTech (API Paiement & DORA)</option>
         <option value="ecom">🛒 RetailCloud (E-Commerce & PCI-DSS)</option>
-      </select>
+      </select><button class="btn" style="margin-left:8px" onclick="addOrg()">+ Entreprise</button><button id="del-org" class="btn-sec" style="margin-left:6px;color:#f87171" onclick="delOrg()">🗑 Supprimer</button><button id="del-org" class="btn-sec" style="margin-left:6px;color:#f87171;display:none" onclick="delOrg()">🗑 Supprimer</button><button class="btn-sec" style="margin-left:6px" onclick="expOrg()">📥 Exporter</button>
     </div>
   </div>
 
   <div class="kpi-grid">
-    <div class="kpi"><small>MATURITÉ ANNEXE A (SoA)</small><div class="kpi-val" id="kp">83%</div><div class="bar"><div class="fill" id="kb" style="width:83%"></div></div></div>
-    <div class="kpi"><small>CONTRÔLES CONFORMES</small><div class="kpi-val" id="ko" style="color:#34d399">10 / 12</div></div>
-    <div class="kpi"><small>ACTIONS CAPA OUVERTES</small><div class="kpi-val" id="kc" style="color:#fbbf24">2 en cours</div></div>
-    <div class="kpi"><small>MTTD MOYEN (SPLUNK SOC)</small><div class="kpi-val" style="color:#38bdf8">&lt; 3 min</div></div>
+    <div class="kpi" style="cursor:pointer" title="Voir la Déclaration SoA" onclick="tab('t-soa',document.querySelectorAll('.nav-btn')[3])"><small>MATURITÉ ANNEXE A (SoA) ↗</small><div class="kpi-val" id="kp">83%</div><div class="bar"><div class="fill" id="kb" style="width:83%"></div></div></div>
+    <div class="kpi" style="cursor:pointer" title="Voir la Déclaration SoA" onclick="tab('t-soa',document.querySelectorAll('.nav-btn')[3])"><small>CONTRÔLES CONFORMES ↗</small><div class="kpi-val" id="ko" style="color:#34d399">10 / 12</div></div>
+    <div class="kpi" style="cursor:pointer" title="Voir le Plan CAPA" onclick="tab('t-capa',document.querySelectorAll('.nav-btn')[9])"><small>ACTIONS CAPA OUVERTES ↗</small><div class="kpi-val" id="kc" style="color:#fbbf24">2 en cours</div></div>
+    <div class="kpi" style="cursor:pointer" title="Voir les Preuves SOC" onclick="tab('t-soc',document.querySelectorAll('.nav-btn')[7])"><small>MTTD MOYEN (SPLUNK SOC) ↗</small><div class="kpi-val" id="km" style="color:#38bdf8">&lt; 3 min</div></div>
   </div>
 
-  <!-- 1. ACTIFS -->
+  <div id="t-ctx" class="panel hidden"><div class="panel-head"><h2>Contexte de l'Organisation & Parties Intéressées (Clauses 4.1 & 4.2)</h2></div><table><thead><tr><th>Partie Intéressée</th><th>Type</th><th>Exigences & Attentes Clés</th><th>Clause / Réf</th><th>Statut</th></tr></thead><tbody><tr><td><strong>Autorités (CNIL / ANSSI / HDS)</strong></td><td>Réglementaire</td><td>Notification violations &lt; 72h, hébergement certifié HDS, journalisation</td><td>RGPD Art. 33 / A.5.31</td><td><span class="badge ok">Conforme</span></td></tr><tr><td><strong>Clients & Patients</strong></td><td>Externe</td><td>Confidentialité stricte des données, disponibilité 99.9%, chiffrement</td><td>A.5.12 / A.8.24</td><td><span class="badge ok">Conforme</span></td></tr><tr><td><strong>Direction Générale</strong></td><td>Interne</td><td>Maîtrise des risques cyber, alignement stratégique, budget SMSI</td><td>Clauses 5.1 & 5.3</td><td><span class="badge ok">Validé</span></td></tr><tr><td><strong>Équipes IT, DevOps & SOC</strong></td><td>Interne</td><td>Maintien en condition de sécurité (MCS), réponse incidents 24/7</td><td>Clauses 7.1 & 7.2</td><td><span class="badge ok">Opérationnel</span></td></tr></tbody></table></div>
+<div id="t-bcp" class="panel hidden"><div class="panel-head"><h2>Continuité d'Activité & Préparation TIC — PCA / PRA (A.5.29 & A.5.30)</h2></div><table><thead><tr><th>Processus Critique</th><th>RTO Cible</th><th>RPO Cible</th><th>Dernier Test PRA</th><th>Résultat & Preuve</th></tr></thead><tbody><tr><td><strong>Base de Données Principale</strong></td><td>2 heures</td><td>15 min</td><td>12 Déc 2026</td><td><span class="badge ok">Succès (1h 25m)</span></td></tr><tr><td><strong>API Métier & Authentification</strong></td><td>1 heure</td><td>5 min</td><td>12 Déc 2026</td><td><span class="badge ok">Succès (40 min)</span></td></tr><tr><td><strong>Collecte Logs & SIEM Splunk</strong></td><td>4 heures</td><td>0 perte (Buffer)</td><td>15 Déc 2026</td><td><span class="badge ok">Succès (Basculé)</span></td></tr></tbody></table></div>
+<div id="t-mgmt" class="panel hidden"><div class="panel-head"><h2>Revue de Direction Annuelle du SMSI (Clause 9.3)</h2></div><table><thead><tr><th>Point d'Entrée (9.3.2)</th><th>Constat & Synthèse</th><th>Décision de la Direction (9.3.3)</th><th>Échéance</th></tr></thead><tbody><tr><td><strong>État des actions précédentes</strong></td><td>92% des actions de l'audit précédent clôturées</td><td>Maintien de la feuille de route ISO 27001:2022</td><td>Continu</td></tr><tr><td><strong>Évolution des risques & menaces</strong></td><td>Hausse des tentatives Brute-Force et exfiltration API</td><td>Déploiement règles temps réel Splunk P1/P2</td><td>Fait</td></tr><tr><td><strong>Adéquation des ressources</strong></td><td>Besoin d'automatiser le scan de vulnérabilités Docker</td><td>Validation budget outil DevSecOps (CAPA-01)</td><td>Q1 2027</td></tr></tbody></table></div>
+<!-- 1. ACTIFS -->
   <div id="t-assets" class="panel">
-    <div class="panel-head"><h2>Inventaire des Actifs Critiques & Classification DIC (Contrôles A.5.9 & A.5.12)</h2></div>
-    <table><thead><tr><th>ID Actif</th><th>Nom de l'Actif</th><th>Type</th><th>Propriétaire</th><th>D / I / C</th><th>Classification</th></tr></thead><tbody id="ab"></tbody></table>
+    <div class="panel-head"><h2>Inventaire des Actifs Critiques & Classification DIC (Contrôles A.5.9 & A.5.12)</h2></div><div class="form-row"><input id="a-nom" placeholder="Nom actif (ex: Serveur ERP)" style="flex:2"><input id="a-typ" placeholder="Type (ex: Base de données)" style="flex:1"><input id="a-own" placeholder="Propriétaire" style="width:130px"><input id="a-dic" placeholder="4 / 4 / 3" style="width:95px"><select id="a-cls"><option value="Critique">Critique</option><option value="Élevé">Élevé</option><option value="Modéré">Modéré</option></select><button class="btn" onclick="addAsset()">+ Ajouter Actif</button></div>
+    <table><thead><tr><th>ID Actif</th><th>Nom de l'Actif</th><th>Type</th><th>Propriétaire</th><th>D / I / C</th><th>Classification</th><th>Actions</th></tr></thead><tbody id="ab"></tbody></table>
   </div>
 
   <!-- 2. RISQUES -->
@@ -84,11 +87,11 @@ td{padding:11px 12px;border-bottom:1px solid #1e293b;vertical-align:middle}
     <div class="form-row">
       <input id="r-act" placeholder="Actif cible (ex: API Mobile)" style="flex:1">
       <input id="r-scn" placeholder="Scénario de menace..." style="flex:2">
-      <select id="r-lvl"><option value="crit">12 (Critique)</option><option value="high">8 (Élevé)</option></select>
+      <select id="r-lvl"><option value="crit">12 (Critique)</option><option value="high">8 (Élevé)</option><option value="med">4 (Moyen)</option><option value="ok">2 (Faible)</option></select>
       <input id="r-ctl" placeholder="Contrôles (ex: A.8.5)" style="width:140px">
       <button class="btn" onclick="addRisk()">+ Ajouter Risque</button>
     </div>
-    <table><thead><tr><th>ID</th><th>Actif Cible</th><th>Scénario de Menace</th><th>Score (V×I)</th><th>Traitement</th><th>Contrôles</th></tr></thead><tbody id="rb"></tbody></table>
+    <table><thead><tr><th>ID</th><th>Actif Cible</th><th>Scénario de Menace</th><th>Score (V×I)</th><th>Traitement</th><th>Contrôles</th><th>Actions</th></tr></thead><tbody id="rb"></tbody></table>
   </div>
 
   <!-- 3. SOA -->
@@ -110,8 +113,8 @@ td{padding:11px 12px;border-bottom:1px solid #1e293b;vertical-align:middle}
 
   <!-- 5. FOURNISSEURS -->
   <div id="t-vendors" class="panel hidden">
-    <div class="panel-head"><h2>Évaluation des Fournisseurs & Prestataires TIC (Contrôles A.5.19 – A.5.22)</h2></div>
-    <table><thead><tr><th>Fournisseur</th><th>Service Fourni</th><th>Criticité</th><th>Certifications Vérifiées</th><th>Clause Sécurité / SLA</th></tr></thead><tbody id="vb"></tbody></table>
+    <div class="panel-head"><h2>Évaluation des Fournisseurs & Prestataires TIC (Contrôles A.5.19 – A.5.22)</h2></div><div class="form-row"><input id="v-nom" placeholder="Fournisseur (ex: Azure / OVH)" style="flex:1"><input id="v-srv" placeholder="Service fourni" style="flex:1"><select id="v-crt"><option value="Critique">Critique</option><option value="Élevée">Élevée</option><option value="Modérée">Modérée</option></select><input id="v-crtf" placeholder="Certif (ISO 27001, SOC 2)" style="flex:1"><input id="v-sla" placeholder="Clause / SLA (99.9%)" style="flex:1"><button class="btn" onclick="addVendor()">+ Ajouter Fournisseur</button></div>
+    <table><thead><tr><th>Fournisseur</th><th>Service Fourni</th><th>Criticité</th><th>Certifications Vérifiées</th><th>Clause Sécurité / SLA</th><th>Actions</th></tr></thead><tbody id="vb"></tbody></table>
   </div>
 
   <!-- 6. PREUVES SOC -->
@@ -146,7 +149,7 @@ td{padding:11px 12px;border-bottom:1px solid #1e293b;vertical-align:middle}
       <input id="c-own" placeholder="Responsable" style="width:140px">
       <button class="btn" onclick="addCapa()">+ Créer Ticket CAPA</button>
     </div>
-    <table><thead><tr><th>Ticket</th><th>Contrôle</th><th>Action Correctrice</th><th>Responsable</th><th>Échéance</th><th>État</th></tr></thead><tbody id="cb"></tbody></table>
+    <table><thead><tr><th>Ticket</th><th>Contrôle</th><th>Action Correctrice</th><th>Responsable</th><th>Échéance</th><th>État</th><th>Actions</th></tr></thead><tbody id="cb"></tbody></table>
   </div>
 </main>
 <div id="modal" onclick="this.style.display='none'"><div id="modal-box" onclick="event.stopPropagation()"><div style="display:flex;justify-content:space-between;align-items:center"><strong id="mt" style="color:#38bdf8">Preuve</strong><button class="btn" style="background:#ef4444;color:#fff" onclick="document.getElementById('modal').style.display='none'">Fermer</button></div><img id="mi" src=""></div></div>
@@ -171,11 +174,38 @@ const CAPA=[["CAPA-01","A.8.8","Automatiser le scan de vulnérabilités des imag
 function rc(){const b=document.getElementById("sb");b.innerHTML="";let ok=0;C.forEach((c,i)=>{if(c[3]==="ok")ok++;b.innerHTML+=`<tr><td><strong>${c[0]}</strong></td><td>${c[1]}</td><td>${c[2]}</td><td><select onchange="C[${i}][3]=this.value;rc()"><option value="ok" ${c[3]==="ok"?"selected":""}>✅ Conforme</option><option value="wip" ${c[3]==="wip"?"selected":""}>⏳ En cours</option><option value="no" ${c[3]==="no"?"selected":""}>❌ Non conforme</option></select></td><td>${c[4]?`<button class="btn-sec" onclick="pr('${c[4]}','Preuve Splunk — ${c[0]} ${c[1]}')">Voir Preuve</button>`:"<span style='color:#64748b'>Documentaire</span>"}</td></tr>`});const p=Math.round(ok/C.length*100);document.getElementById("kp").innerText=p+"%";document.getElementById("kb").style.width=p+"%";document.getElementById("ko").innerText=ok+" / "+C.length}
 function sw(){const s=DB[document.getElementById("sec").value];document.getElementById("ot").innerText=s.t;document.getElementById("os").innerText=s.s;document.getElementById("ab").innerHTML=s.assets.map(a=>`<tr><td><strong>${a[0]}</strong></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td><code>${a[4]}</code></td><td><span class="badge high">${a[5]}</span></td></tr>`).join("");document.getElementById("rb").innerHTML=s.risks.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="badge ${r[4]}">${r[3]}</span></td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join("");document.getElementById("vb").innerHTML=s.vendors.map(v=>`<tr><td><strong>${v[0]}</strong></td><td>${v[1]}</td><td><span class="badge high">${v[2]}</span></td><td>${v[3]}</td><td>${v[4]}</td></tr>`).join("")}
 function rcapa(){document.getElementById("cb").innerHTML=CAPA.map(x=>`<tr><td><strong>${x[0]}</strong></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td><span class="badge high">${x[5]}</span></td></tr>`).join("");document.getElementById("kc").innerText=CAPA.length+" en cours"}
-function addRisk(){const k=document.getElementById("sec").value;const a=document.getElementById("r-act").value;const s=document.getElementById("r-scn").value;const l=document.getElementById("r-lvl").value;const c=document.getElementById("r-ctl").value||"A.8.16";if(!a||!s)return;DB[k].risks.push(["RSK-0"+(DB[k].risks.length+1),a,s,l==="crit"?"12 (Critique)":"8 (Élevé)",l,"Réduire",c]);document.getElementById("r-act").value="";document.getElementById("r-scn").value="";sw()}
+function addRisk(){const k=document.getElementById("sec").value;const a=document.getElementById("r-act").value;const s=document.getElementById("r-scn").value;const l=document.getElementById("r-lvl").value;const c=document.getElementById("r-ctl").value||"A.8.16";if(!a||!s)return;DB[k].risks.push(["RSK-0"+(DB[k].risks.length+1),a,s,l==="crit"?"12 (Critique)":l==="high"?"8 (Élevé)":l==="med"?"4 (Moyen)":"2 (Faible)",l,"Réduire",c]);document.getElementById("r-act").value="";document.getElementById("r-scn").value="";sw()}
 function addCapa(){const c=document.getElementById("c-ctl").value||"A.5.1";const a=document.getElementById("c-act").value;const o=document.getElementById("c-own").value||"RSSI";if(!a)return;CAPA.push(["CAPA-0"+(CAPA.length+1),c,a,o,"30 Jan 2027","En cours"]);document.getElementById("c-act").value="";rcapa()}
 function tab(id,el){document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".nav-btn").forEach(n=>n.classList.remove("active"));el.classList.add("active")}
 function pr(f,t){document.getElementById("mt").innerText=t;document.getElementById("mi").src="../04-Preuves-Audit/captures-splunk/"+f;document.getElementById("modal").style.display="flex"}
 rc();sw();rcapa();
+function addOrg(){const n=prompt("Nom de la nouvelle entreprise :");if(!n)return;const s=prompt("Périmètre SMSI :")||"SI Critique";const r=prompt("Référentiels :")||"ISO 27001:2022";const k="org_"+Date.now();DB[k]={t:n+" — Cockpit SMSI",s:"Périmètre : "+s+" • Référentiels : "+r,assets:[["ACT-01","Base Données Principale","Base de données","DSI / DPO","4 / 4 / 4","Critique"],["ACT-02","Application Métier","SaaS / API","Lead Tech","4 / 4 / 3","Critique"]],risks:[["RSK-01","Base Données","Exfiltration données sensibles","12 (Critique)","crit","Réduire","A.5.15, A.8.16"],["RSK-02","Serveurs Prod","Ransomware bloquant l activité","12 (Critique)","crit","Réduire","A.8.8, A.8.13"]],vendors:[["Cloud Certifié","Infrastructure IaaS","Critique","ISO 27001, SOC 2","SLA 99.9%"]]};localStorage.setItem("smsi_custom",JSON.stringify(DB));const opt=document.createElement("option");opt.value=k;opt.text="🏢 "+n+" ("+r+")";document.getElementById("sec").add(opt);document.getElementById("sec").value=k;sw()} const saved=localStorage.getItem("smsi_custom");if(saved){Object.assign(DB,JSON.parse(saved));const sel=document.getElementById("sec");Object.keys(DB).forEach(k=>{if(k.startsWith("org_")){const o=document.createElement("option");o.value=k;o.text="🏢 "+DB[k].t.replace(" — Cockpit SMSI","");sel.add(o)}})}function addAsset(){const k=document.getElementById("sec").value,n=document.getElementById("a-nom").value.trim(),t=document.getElementById("a-typ").value.trim()||"Application",o=document.getElementById("a-own").value.trim()||"DSI",d=document.getElementById("a-dic").value.trim()||"4 / 4 / 3",c=document.getElementById("a-cls").value;if(!n)return;DB[k].assets.push(["ACT-0"+(DB[k].assets.length+1),n,t,o,d,c]);document.getElementById("a-nom").value="";localStorage.setItem("smsi_custom",JSON.stringify(DB));sw()} function addVendor(){const k=document.getElementById("sec").value,n=document.getElementById("v-nom").value.trim(),s=document.getElementById("v-srv").value.trim()||"Service Cloud",cr=document.getElementById("v-crt").value,cf=document.getElementById("v-crtf").value.trim()||"ISO 27001",sl=document.getElementById("v-sla").value.trim()||"SLA 99.9%";if(!n)return;DB[k].vendors.push([n,s,cr,cf,sl]);document.getElementById("v-nom").value="";localStorage.setItem("smsi_custom",JSON.stringify(DB));sw()}function delOrg(){const k=document.getElementById("sec").value;if(!k.startsWith("org_"))return alert("Les 3 entreprises de démonstration ne peuvent pas être supprimées.");if(confirm("Supprimer définitivement cette entreprise ?")){delete DB[k];localStorage.setItem("smsi_custom",JSON.stringify(DB));document.querySelector(`#sec option[value="${k}"]`)?.remove();document.getElementById("sec").value="sante";sw()}}
+function expOrg(){const k=document.getElementById("sec").value,d={entreprise:DB[k],soa:C,capa:CAPA,exportDate:new Date().toISOString()},b=new Blob([JSON.stringify(d,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="SMSI-"+k+".json";a.click()}
+function delRow(t,i){const k=document.getElementById("sec").value;if(t==="capa")CAPA.splice(i,1);else DB[k][t].splice(i,1);localStorage.setItem("smsi_custom",JSON.stringify(DB));t==="capa"?rcapa():sw()}
+function editRow(t,i){const k=document.getElementById("sec").value,arr=t==="capa"?CAPA[i]:DB[k][t][i],idx=t==="assets"||t==="risks"||t==="capa"?2:1,v=prompt("Modifier la valeur :",arr[idx]);if(v!==null&&v.trim()!==""){arr[idx]=v.trim();localStorage.setItem("smsi_custom",JSON.stringify(DB));t==="capa"?rcapa():sw()}}
+const _sw=sw;sw=function(){_sw();const k=document.getElementById("sec").value;const dBtn=document.getElementById("del-org");if(dBtn)dBtn.style.display=k.startsWith("org_")?"inline-block":"none";["ab","rb","vb"].forEach((id,x)=>{const tb=document.getElementById(id),tp=["assets","risks","vendors"][x];if(tb)[...tb.rows].forEach((r,i)=>{r.insertCell(-1).innerHTML=`<button class="btn-sec" onclick="editRow('${tp}',${i})">✏️</button> <button class="btn-sec" style="color:#f87171" onclick="delRow('${tp}',${i})">🗑️</button>`})})};
+const _rcapa=rcapa;rcapa=function(){_rcapa();const tb=document.getElementById("cb");if(tb)[...tb.rows].forEach((r,i)=>{r.insertCell(-1).innerHTML=`<button class="btn-sec" onclick="editRow('capa',${i})">✏️</button> <button class="btn-sec" style="color:#f87171" onclick="delRow('capa',${i})">🗑️</button>`})};
+sw();rcapa();
+const BASE_C = JSON.parse(JSON.stringify(C));
+const BASE_CAPA = JSON.parse(JSON.stringify(CAPA));
+Object.keys(DB).forEach((k,idx)=>{
+  if(!DB[k].soa){DB[k].soa=JSON.parse(JSON.stringify(BASE_C));if(idx===1){DB[k].soa[9][3]="ok";DB[k].mttd="< 2 min"}else if(idx===2){DB[k].soa[4][3]="wip";DB[k].mttd="< 5 min"}else{DB[k].mttd="< 3 min"}}
+  if(!DB[k].capa){DB[k].capa=idx===0?JSON.parse(JSON.stringify(BASE_CAPA)):idx===1?[["CAPA-01","A.8.13","Test bascule PRA DORA","Cloud Ops","18 Jan 2027","En cours"]]:[["CAPA-01","A.8.8","Patch WAF e-commerce","Lead Web","20 Jan 2027","En cours"],["CAPA-02","A.5.19","Renouveler audit SOC2","Achats","25 Jan 2027","Planifié"],["CAPA-03","A.8.13","Test sauvegarde","Ops","28 Jan 2027","En cours"]]}
+});
+function delOrg(){const sel=document.getElementById("sec"),k=sel.value;if(sel.options.length<=1)return alert("Gardez au moins une entreprise.");if(confirm("Supprimer cette entreprise du cockpit ?")){delete DB[k];localStorage.setItem("smsi_custom",JSON.stringify(DB));sel.options[sel.selectedIndex].remove();sw()}}
+const _origSw=sw;
+sw=function(){
+  const k=document.getElementById("sec").value;
+  if(!DB[k].soa){DB[k].soa=JSON.parse(JSON.stringify(BASE_C));DB[k].soa[4][3]="wip";DB[k].soa[7][3]="wip";DB[k].mttd="À configurer"}
+  if(!DB[k].capa){DB[k].capa=[["CAPA-01","A.5.1","Rédiger et valider la PSSI initiale","RSSI","30 Jan 2027","En cours"]]}
+  C.splice(0,C.length,...DB[k].soa);
+  CAPA.splice(0,CAPA.length,...DB[k].capa);
+  _origSw();rc();rcapa();
+  const km=document.getElementById("km");if(km)km.innerText=DB[k].mttd||"< 3 min";
+};
+const _origRc=rc;rc=function(){_origRc();const k=document.getElementById("sec").value;if(DB[k]){DB[k].soa=JSON.parse(JSON.stringify(C));localStorage.setItem("smsi_custom",JSON.stringify(DB))}};
+const _origAddCapa=addCapa;addCapa=function(){_origAddCapa();const k=document.getElementById("sec").value;if(DB[k]){DB[k].capa=JSON.parse(JSON.stringify(CAPA));localStorage.setItem("smsi_custom",JSON.stringify(DB))}};
+sw();
 </script></body></html>
 <script>
 const DB={
@@ -197,9 +227,48 @@ const CAPA=[["CAPA-01","A.8.8","Automatiser le scan de vulnérabilités Docker e
 function rc(){const b=document.getElementById("sb");b.innerHTML="";let ok=0;C.forEach((c,i)=>{if(c[3]==="ok")ok++;b.innerHTML+=`<tr><td><strong>${c[0]}</strong></td><td>${c[1]}</td><td>${c[2]}</td><td><select onchange="C[${i}][3]=this.value;rc()"><option value="ok" ${c[3]==="ok"?"selected":""}>✅ Conforme</option><option value="wip" ${c[3]==="wip"?"selected":""}>⏳ En cours</option><option value="no" ${c[3]==="no"?"selected":""}>❌ Non conforme</option></select></td><td>${c[4]?`<button class="btn-sec" onclick="pr('${c[4]}','Preuve Splunk — ${c[0]} ${c[1]}')">Voir Preuve</button>`:"<span style='color:#64748b'>Documentaire</span>"}</td></tr>`});const p=Math.round(ok/C.length*100);document.getElementById("kp").innerText=p+"%";document.getElementById("kb").style.width=p+"%";document.getElementById("ko").innerText=ok+" / "+C.length}
 function sw(){const s=DB[document.getElementById("sec").value];document.getElementById("ot").innerText=s.t;document.getElementById("os").innerText=s.s;document.getElementById("ab").innerHTML=s.assets.map(a=>`<tr><td><strong>${a[0]}</strong></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td><code>${a[4]}</code></td><td><span class="badge high">${a[5]}</span></td></tr>`).join("");document.getElementById("rb").innerHTML=s.risks.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="badge ${r[4]}">${r[3]}</span></td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join("");document.getElementById("vb").innerHTML=s.vendors.map(v=>`<tr><td><strong>${v[0]}</strong></td><td>${v[1]}</td><td><span class="badge high">${v[2]}</span></td><td>${v[3]}</td><td>${v[4]}</td></tr>`).join("")}
 function rcapa(){document.getElementById("cb").innerHTML=CAPA.map(x=>`<tr><td><strong>${x[0]}</strong></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td><span class="badge high">${x[5]}</span></td></tr>`).join("");document.getElementById("kc").innerText=CAPA.length+" en cours"}
-function addRisk(){const k=document.getElementById("sec").value,a=document.getElementById("r-act").value,s=document.getElementById("r-scn").value,l=document.getElementById("r-lvl").value,c=document.getElementById("r-ctl").value||"A.8.16";if(!a||!s)return;DB[k].risks.push(["RSK-0"+(DB[k].risks.length+1),a,s,l==="crit"?"12 (Critique)":"8 (Élevé)",l,"Réduire",c]);document.getElementById("r-act").value="";document.getElementById("r-scn").value="";sw()}
+function addRisk(){const k=document.getElementById("sec").value,a=document.getElementById("r-act").value,s=document.getElementById("r-scn").value,l=document.getElementById("r-lvl").value,c=document.getElementById("r-ctl").value||"A.8.16";if(!a||!s)return;DB[k].risks.push(["RSK-0"+(DB[k].risks.length+1),a,s,l==="crit"?"12 (Critique)":l==="high"?"8 (Élevé)":l==="med"?"4 (Moyen)":"2 (Faible)",l,"Réduire",c]);document.getElementById("r-act").value="";document.getElementById("r-scn").value="";sw()}
 function addCapa(){const c=document.getElementById("c-ctl").value||"A.5.1",a=document.getElementById("c-act").value,o=document.getElementById("c-own").value||"RSSI";if(!a)return;CAPA.push(["CAPA-0"+(CAPA.length+1),c,a,o,"30 Jan 2027","En cours"]);document.getElementById("c-act").value="";rcapa()}
 function tab(id,el){document.querySelectorAll(".panel").forEach(p=>p.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".nav-btn").forEach(n=>n.classList.remove("active"));el.classList.add("active")}
 function pr(f,t){document.getElementById("mt").innerText=t;document.getElementById("mi").src="../04-Preuves-Audit/captures-splunk/"+f;document.getElementById("modal").style.display="flex"}
 rc();sw();rcapa();
+function addOrg(){const n=prompt("Nom de la nouvelle entreprise :");if(!n)return;const s=prompt("Périmètre SMSI :")||"SI Critique";const r=prompt("Référentiels :")||"ISO 27001:2022";const k="org_"+Date.now();DB[k]={t:n+" — Cockpit SMSI",s:"Périmètre : "+s+" • Référentiels : "+r,assets:[["ACT-01","Base Données Principale","Base de données","DSI / DPO","4 / 4 / 4","Critique"],["ACT-02","Application Métier","SaaS / API","Lead Tech","4 / 4 / 3","Critique"]],risks:[["RSK-01","Base Données","Exfiltration données sensibles","12 (Critique)","crit","Réduire","A.5.15, A.8.16"],["RSK-02","Serveurs Prod","Ransomware bloquant l activité","12 (Critique)","crit","Réduire","A.8.8, A.8.13"]],vendors:[["Cloud Certifié","Infrastructure IaaS","Critique","ISO 27001, SOC 2","SLA 99.9%"]]};localStorage.setItem("smsi_custom",JSON.stringify(DB));const opt=document.createElement("option");opt.value=k;opt.text="🏢 "+n+" ("+r+")";document.getElementById("sec").add(opt);document.getElementById("sec").value=k;sw()} const saved=localStorage.getItem("smsi_custom");if(saved){Object.assign(DB,JSON.parse(saved));const sel=document.getElementById("sec");Object.keys(DB).forEach(k=>{if(k.startsWith("org_")){const o=document.createElement("option");o.value=k;o.text="🏢 "+DB[k].t.replace(" — Cockpit SMSI","");sel.add(o)}})}function addAsset(){const k=document.getElementById("sec").value,n=document.getElementById("a-nom").value.trim(),t=document.getElementById("a-typ").value.trim()||"Application",o=document.getElementById("a-own").value.trim()||"DSI",d=document.getElementById("a-dic").value.trim()||"4 / 4 / 3",c=document.getElementById("a-cls").value;if(!n)return;DB[k].assets.push(["ACT-0"+(DB[k].assets.length+1),n,t,o,d,c]);document.getElementById("a-nom").value="";localStorage.setItem("smsi_custom",JSON.stringify(DB));sw()} function addVendor(){const k=document.getElementById("sec").value,n=document.getElementById("v-nom").value.trim(),s=document.getElementById("v-srv").value.trim()||"Service Cloud",cr=document.getElementById("v-crt").value,cf=document.getElementById("v-crtf").value.trim()||"ISO 27001",sl=document.getElementById("v-sla").value.trim()||"SLA 99.9%";if(!n)return;DB[k].vendors.push([n,s,cr,cf,sl]);document.getElementById("v-nom").value="";localStorage.setItem("smsi_custom",JSON.stringify(DB));sw()}function delOrg(){const k=document.getElementById("sec").value;if(!k.startsWith("org_"))return alert("Les 3 entreprises de démonstration ne peuvent pas être supprimées.");if(confirm("Supprimer définitivement cette entreprise ?")){delete DB[k];localStorage.setItem("smsi_custom",JSON.stringify(DB));document.querySelector(`#sec option[value="${k}"]`)?.remove();document.getElementById("sec").value="sante";sw()}}
+function expOrg(){const k=document.getElementById("sec").value,d={entreprise:DB[k],soa:C,capa:CAPA,exportDate:new Date().toISOString()},b=new Blob([JSON.stringify(d,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="SMSI-"+k+".json";a.click()}
+function delRow(t,i){const k=document.getElementById("sec").value;if(t==="capa")CAPA.splice(i,1);else DB[k][t].splice(i,1);localStorage.setItem("smsi_custom",JSON.stringify(DB));t==="capa"?rcapa():sw()}
+function editRow(t,i){const k=document.getElementById("sec").value,arr=t==="capa"?CAPA[i]:DB[k][t][i],idx=t==="assets"||t==="risks"||t==="capa"?2:1,v=prompt("Modifier la valeur :",arr[idx]);if(v!==null&&v.trim()!==""){arr[idx]=v.trim();localStorage.setItem("smsi_custom",JSON.stringify(DB));t==="capa"?rcapa():sw()}}
+const _sw=sw;sw=function(){_sw();const k=document.getElementById("sec").value;const dBtn=document.getElementById("del-org");if(dBtn)dBtn.style.display=k.startsWith("org_")?"inline-block":"none";["ab","rb","vb"].forEach((id,x)=>{const tb=document.getElementById(id),tp=["assets","risks","vendors"][x];if(tb)[...tb.rows].forEach((r,i)=>{r.insertCell(-1).innerHTML=`<button class="btn-sec" onclick="editRow('${tp}',${i})">✏️</button> <button class="btn-sec" style="color:#f87171" onclick="delRow('${tp}',${i})">🗑️</button>`})})};
+const _rcapa=rcapa;rcapa=function(){_rcapa();const tb=document.getElementById("cb");if(tb)[...tb.rows].forEach((r,i)=>{r.insertCell(-1).innerHTML=`<button class="btn-sec" onclick="editRow('capa',${i})">✏️</button> <button class="btn-sec" style="color:#f87171" onclick="delRow('capa',${i})">🗑️</button>`})};
+sw();rcapa();
+const BASE_C = JSON.parse(JSON.stringify(C));
+const BASE_CAPA = JSON.parse(JSON.stringify(CAPA));
+Object.keys(DB).forEach((k,idx)=>{
+  if(!DB[k].soa){DB[k].soa=JSON.parse(JSON.stringify(BASE_C));if(idx===1){DB[k].soa[9][3]="ok";DB[k].mttd="< 2 min"}else if(idx===2){DB[k].soa[4][3]="wip";DB[k].mttd="< 5 min"}else{DB[k].mttd="< 3 min"}}
+  if(!DB[k].capa){DB[k].capa=idx===0?JSON.parse(JSON.stringify(BASE_CAPA)):idx===1?[["CAPA-01","A.8.13","Test bascule PRA DORA","Cloud Ops","18 Jan 2027","En cours"]]:[["CAPA-01","A.8.8","Patch WAF e-commerce","Lead Web","20 Jan 2027","En cours"],["CAPA-02","A.5.19","Renouveler audit SOC2","Achats","25 Jan 2027","Planifié"],["CAPA-03","A.8.13","Test sauvegarde","Ops","28 Jan 2027","En cours"]]}
+});
+function delOrg(){const sel=document.getElementById("sec"),k=sel.value;if(sel.options.length<=1)return alert("Gardez au moins une entreprise.");if(confirm("Supprimer cette entreprise du cockpit ?")){delete DB[k];localStorage.setItem("smsi_custom",JSON.stringify(DB));sel.options[sel.selectedIndex].remove();sw()}}
+const _origSw=sw;
+sw=function(){
+  const k=document.getElementById("sec").value;
+  if(!DB[k].soa){DB[k].soa=JSON.parse(JSON.stringify(BASE_C));DB[k].soa[4][3]="wip";DB[k].soa[7][3]="wip";DB[k].mttd="À configurer"}
+  if(!DB[k].capa){DB[k].capa=[["CAPA-01","A.5.1","Rédiger et valider la PSSI initiale","RSSI","30 Jan 2027","En cours"]]}
+  C.splice(0,C.length,...DB[k].soa);
+  CAPA.splice(0,CAPA.length,...DB[k].capa);
+  _origSw();rc();rcapa();
+  const km=document.getElementById("km");if(km)km.innerText=DB[k].mttd||"< 3 min";
+};
+const _origRc=rc;rc=function(){_origRc();const k=document.getElementById("sec").value;if(DB[k]){DB[k].soa=JSON.parse(JSON.stringify(C));localStorage.setItem("smsi_custom",JSON.stringify(DB))}};
+const _origAddCapa=addCapa;addCapa=function(){_origAddCapa();const k=document.getElementById("sec").value;if(DB[k]){DB[k].capa=JSON.parse(JSON.stringify(CAPA));localStorage.setItem("smsi_custom",JSON.stringify(DB))}};
+sw();
 </script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
