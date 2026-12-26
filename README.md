@@ -24,4 +24,4 @@ Projet **End-to-End** combinant la gouvernance **GRC (ISO/IEC 27001:2022, ISO 27
    ```bash
    docker exec -it medicloud-prod-sante sh /var/log/medicloud/../simuler-attaques.sh
    ```
-4. Accéder à **Splunk Web** sur le port `8000` (`admin` / `MediCloud2026!`) et exécuter les requêtes de `regles-detection/Alertes-Splunk-ISO27001.md`.
+4. Accéder à **Splunk Web** sur le port `8005` (`admin` / `MediCloud2026!`) et exécuter les requêtes de `regles-detection/Alertes-Splunk-ISO27001.md`.
