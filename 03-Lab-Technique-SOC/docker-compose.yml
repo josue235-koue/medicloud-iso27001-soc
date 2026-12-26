@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: medicloud-splunk
+    hostname: splunk-soc
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_PASSWORD=MediCloud2026!
+      - SPLUNK_HEC_TOKEN=medicloud-hec-token-2026
+    ports:
+      - "8000:8000"
+      - "8088:8088"
+    volumes:
+      - ./logs-sante:/var/log/medicloud
+    networks:
+      - soc-net
+
+  serveur-sante:
+    image: alpine:latest
+    container_name: medicloud-prod-sante
+    hostname: prod-dossiers-patients
+    command: sh -c "mkdir -p /var/log/medicloud && touch /var/log/medicloud/auth.log /var/log/medicloud/patients-api.log && tail -f /dev/null"
+    volumes:
+      - ./logs-sante:/var/log/medicloud
+    networks:
+      - soc-net
+
+networks:
+  soc-net:
+    driver: bridge
